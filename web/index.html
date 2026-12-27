@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123f36">
+  <meta name="description" content="岭南行记：专注深圳、广州、香港的行程规划智能体。根据你的天数、同行人、兴趣与预算，生成逐日行程、美食与行前提醒。">
+  <title>岭南行记 · 湾区行程智能体</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="导航与最近行程">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="presentation">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+            <circle cx="31" cy="16" r="6.5" fill="#eab268"/>
+            <path d="M8 29c4.5-4 8.5-4 13 0s8.5 4 13 0 8.5-4 13 0" fill="none" stroke="#fff7e6" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 35c3.5-3 7-3 10.5 0s7 3 10.5 0 7-3 10.5 0" fill="none" stroke="#fff7e6" stroke-width="1.6" stroke-linecap="round" opacity=".68"/>
+            <path d="M12 22l9-7 5 5 8-8" fill="none" stroke="#f6e7cc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">岭南行记</div>
+          <div class="brand-en">LINGNAN JOURNEYS</div>
+        </div>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn" type="button">
+        <span class="new-chat-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span>开启新行程</span>
+        <span class="new-chat-deco" aria-hidden="true">✦</span>
+      </button>
+
+      <div class="sidebar-scroll">
+        <section class="side-section" aria-labelledby="inspirationLabel">
+          <div class="side-label" id="inspirationLabel"><span>灵感出发</span><small>CURATED</small></div>
+          <div class="quick-prompts" id="quickPrompts">
+            <button class="quick-prompt" type="button" data-prompt="深圳3天，带父母轻松游">
+              <span class="quick-dot dot-teal" aria-hidden="true"></span>
+              <span class="quick-text"><strong>带父母慢游深圳</strong><small>3 天 · 山海与夜景，不赶路</small></span>
+            </button>
+            <button class="quick-prompt" type="button" data-prompt="广州2天，想吃喝和拍照">
+              <span class="quick-dot dot-amber" aria-hidden="true"></span>
+              <span class="quick-text"><strong>广州两日寻味</strong><small>西关老街 · 早茶 · 珠江夜景</small></span>
+            </button>
+            <button class="quick-prompt" type="button" data-prompt="潮州2天，逛古城寻味">
+              <span class="quick-dot dot-rose" aria-hidden="true"></span>
+              <span class="quick-text"><strong>潮州古城两日</strong><small>古桥牌坊 · 潮州小吃 · 韩江夜色</small></span>
+            </button>
+            <button class="quick-prompt" type="button" data-prompt="珠海3天，带孩子看海">
+              <span class="quick-dot dot-aqua" aria-hidden="true"></span>
+              <span class="quick-text"><strong>珠海亲子看海</strong><small>情侣路 · 长隆海洋王国 · 海湾</small></span>
+            </button>
+            <button class="quick-prompt" type="button" data-prompt="佛山3天，想体验陶艺和美食">
+              <span class="quick-dot dot-gold" aria-hidden="true"></span>
+              <span class="quick-text"><strong>佛山陶艺寻味</strong><small>祖庙醒狮 · 南风古灶 · 顺德味</small></span>
+            </button>
+            <button class="quick-prompt" type="button" data-prompt="香港4天经典游">
+              <span class="quick-dot dot-blue" aria-hidden="true"></span>
+              <span class="quick-text"><strong>香港经典四日</strong><small>维港 · 乐园 · 西九艺术</small></span>
+            </button>
+            <button class="quick-prompt" type="button" data-prompt="深圳2天 + 香港3天">
+              <span class="quick-dot dot-coral" aria-hidden="true"></span>
+              <span class="quick-text"><strong>双城联游</strong><small>深圳 2 天 + 香港 3 天</small></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="side-section recent-section" aria-labelledby="recentLabel">
+          <div class="side-label" id="recentLabel"><span>我的行程</span><small id="sessionCount"></small></div>
+          <div class="recent-list" id="recentList"></div>
+        </section>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="engine-card" id="engineCard">
+          <span class="engine-orb" aria-hidden="true"><span class="engine-dot"></span></span>
+          <div class="engine-copy">
+            <strong id="engineTitle">本地智能引擎</strong>
+            <small id="engineSub">离线可用 · 八城 80 景点</small>
+          </div>
+        </div>
+        <div class="sidebar-foot">
+          <span>粤港澳八城</span><i></i><span>80 处精选</span><i></i><span>更新 2026.12.26</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-copy">
+          <div class="topbar-eyebrow"><span class="eyebrow-line"></span>湾区行程智能体<span class="eyebrow-dot">·</span><span id="topbarHint">懂偏好，也会算路程</span></div>
+          <h1 id="headerTitle">下午好，想去哪里走走？</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="mobile-board-toggle" id="mobileBoardToggle" type="button" aria-label="查看行程板">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm4 0v16M14 9h3M14 12h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span id="mobileBoardToggleText">行程板</span>
+          </button>
+          <div class="topbar-pill" id="topbarPill">
+            <span class="pill-spark" aria-hidden="true">✦</span>
+            <span id="topbarPillText">本地引擎在线</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="chat-panel" aria-label="与行程智能体对话">
+          <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="对话记录"></div>
+          <div class="composer-zone">
+            <form class="composer" id="composer" autocomplete="off">
+              <label class="sr-only" for="messageInput">输入你的旅行需求</label>
+              <textarea id="messageInput" name="message" rows="1" maxlength="1200" placeholder="想去哪座城市、玩几天？告诉我同行的人和喜欢的事…" enterkeyhint="send"></textarea>
+              <button class="send-btn" id="sendBtn" type="submit" aria-label="发送消息">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+            <div class="composer-hints">
+              <span><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</span>
+              <span class="hint-facts">依据候选库规划，不编造库外信息</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="board-panel" id="boardPanel" aria-label="行程工作台">
+          <div class="board-content" id="boardContent"></div>
+          <button class="mobile-board-close" id="mobileBoardClose" type="button" aria-label="返回对话">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>返回对话</span>
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript-note">请开启 JavaScript 以使用岭南行记智能体。</div></noscript>
+  <script src="/app.js" defer></script>
+</body>
+</html>

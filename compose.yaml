@@ -1,0 +1,7 @@
+services:
+  lingnan-trip-agent:
+    build: .
+    container_name: lingnan-trip-agent
+    ports:
+      - "8765:8765"
+    restart: unless-stopped

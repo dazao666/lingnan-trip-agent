@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+.git/
+.gitignore
+.pytest_cache/
+logs/
+tools/
+output/
+docs/
+tests/
+screenshots/
+*.md
+start_web.bat

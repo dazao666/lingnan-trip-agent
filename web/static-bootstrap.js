@@ -14,7 +14,6 @@
   const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/${PYODIDE_VERSION}/full/`;
   const ASSET_BASE = new URL("./", location.href).href;
   const FILES = [
-    "agent/__init__.py",
     "agent/data.py",
     "agent/nlu.py",
     "agent/planner.py",
@@ -65,6 +64,8 @@
       pyodide.FS.mkdirTree(path.slice(0, slash));
       pyodide.FS.writeFile(path, encoder.encode(texts[index]));
     }
+    // GitHub Pages（Jekyll）会忽略 __init__.py；在浏览器虚拟文件系统里补一个空包标记。
+    pyodide.FS.writeFile("/app/agent/__init__.py", encoder.encode("# package marker for browser runtime\n"));
 
     await pyodide.runPythonAsync([
       "import json as _json, sys as _sys",

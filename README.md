@@ -6,6 +6,14 @@
 
 ![岭南行记首页预览](<docs/preview-landing.webp>)
 
+## 永久公网版（GitHub Pages）
+
+**https://dazao666.github.io/lingnan-trip-agent/**
+
+GitHub Pages 只托管静态文件，因此 `docs/` 是专门的免服务器版本：浏览器通过 Pyodide 下载并运行项目里**同一套 Python 智能体代码**（`agent/nlu.py`、`planner.py`、`agent.py`）和同一份八城资料库。打开页面后首次需几秒加载浏览器内 Python，之后的对话、排期、追问、导出、最近会话都在访客自己的浏览器中完成，不经过本机，也不需要 Render、银行卡、API 密钥或任何后端服务器。
+
+静态公网版可通过 `python scripts/build_pages.py` 从 `web/`、`agent/`、`data/` 重新构建到 `docs/`。本地运行时默认的 `server.py` 模式与静态版共用前端和同一套 Python 规划逻辑。
+
 ## 立即打开
 
 本机服务已启动时，直接用浏览器访问：

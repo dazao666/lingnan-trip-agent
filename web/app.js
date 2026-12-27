@@ -17,6 +17,13 @@
   let scrollSpyFrame = null;
   let engineInfo = { mode: "local", label: "本地智能引擎", model: null };
 
+  // 本地 Python 服务使用同源 /api；GitHub Pages 静态版由 static-bootstrap.js 提供同一接口形状。
+  function platformFetch(path, options) {
+    const bridge = window.__LingnanStatic;
+    if (bridge && typeof bridge.request === "function") return bridge.request(path, options);
+    return fetch(path, options);
+  }
+
   /* ------------------------------------------------------------------ icons */
   const ICON_PATHS = {
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -90,7 +97,7 @@
   async function fetchWelcome() {
     if (welcomeCache.data) return welcomeCache.data;
     try {
-      const response = await fetch("/api/chat", {
+      const response = await platformFetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: "", state: null }),
@@ -752,7 +759,7 @@
     updateSendButton();
     const started = performance.now();
     try {
-      const response = await fetch("/api/chat", {
+      const response = await platformFetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, state: session.state || null }),
@@ -995,7 +1002,7 @@
   /* --------------------------------------------------------------------- status */
   async function loadStatus() {
     try {
-      const response = await fetch("/api/status", { headers: { Accept: "application/json" } });
+      const response = await platformFetch("/api/status", { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("status");
       const data = await response.json();
       if (data.ok && data.engine) {

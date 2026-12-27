@@ -1,0 +1,55 @@
+{
+    "snapshot_date": "2026-12-26",
+    "source_workbook": "景点种子库(2026-12-26).xlsx",
+    "cities": [
+        {
+            "city": "深圳",
+            "key": "shenzhen",
+            "count": 10,
+            "route_days": 5
+        },
+        {
+            "city": "广州",
+            "key": "guangzhou",
+            "count": 10,
+            "route_days": 4
+        },
+        {
+            "city": "香港",
+            "key": "hongkong",
+            "count": 10,
+            "route_days": 5
+        },
+        {
+            "city": "佛山",
+            "key": "foshan",
+            "count": 10,
+            "route_days": 4
+        },
+        {
+            "city": "珠海",
+            "key": "zhuhai",
+            "count": 10,
+            "route_days": 5
+        },
+        {
+            "city": "惠州",
+            "key": "huizhou",
+            "count": 10,
+            "route_days": 4
+        },
+        {
+            "city": "潮州",
+            "key": "chaozhou",
+            "count": 10,
+            "route_days": 2
+        },
+        {
+            "city": "肇庆",
+            "key": "zhaoqing",
+            "count": 10,
+            "route_days": 3
+        }
+    ],
+    "total": 80
+}
